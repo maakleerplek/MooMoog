@@ -25,7 +25,7 @@ footer{margin-top:60px;color:var(--mut);font-size:.85rem}
 @media(max-width:600px){h1{font-size:1.6rem}}
 </style></head><body><div class="wrap">
 <header><h1>Compact D R0.5</h1><p class="lead">Two-board sloped digital synthesizer: ESP32-S3 sound engine, 19 pots, 8 encoders, 17 switches.</p>
-<div class="banner"><b>Detailed design, not production-ready.</b> 212 functional terminals still lack matching PCB pads across 28 padless components
+<div class="banner"><b>Detailed design, not production-ready.</b> 0 functional terminals still lack matching PCB pads across 0 padless components
 (pots, many module headers, ESP, DAC, headphone amp, main jack). No Gerbers or milling release.</div>
 <nav><a href="#overview">Overview</a><a href="#power">Power</a><a href="#signals">Signals</a><a href="#ribbon">Ribbon</a><a href="#core-ports">Core ports</a><a href="#control-ports">Control ports</a><a href="#schematics">Schematics</a><a href="#renders">3D &amp; CAD</a><a href="#status">Status</a><a href="#files">Files</a></nav></header>
 
@@ -92,9 +92,9 @@ A flat <b>core board</b> (210&nbsp;×&nbsp;90&nbsp;mm) carries the ESP32-S3, the
 <p>Renders use reconstructed component models, not certified vendor CAD.</p>
 
 <h2 id="status">9. Status and open work</h2>
-<div class="cards"><div class="card"><b>100 / 277</b>control terminals with pads</div>
-<div class="card"><b>36 / 71</b>core terminals with pads</div>
-<div class="card"><b>28</b>components without footprints</div></div>
+<div class="cards"><div class="card"><b>268 / 268</b>control terminals with pads</div>
+<div class="card"><b>61 / 61</b>core terminals with pads</div>
+<div class="card"><b>0</b>components without footprints</div></div>
 <ul><li><b>Footprints:</b> done for EC11 encoders and the slide switches (4.7&nbsp;mm pitch). The pot footprint is next, using the Alpha RD901F datasheet as a proxy. The ESP, DAC, headphone amp, MCP and mux modules and the main jack still need measurements.</li>
 <li><b>Layout:</b> the new switch pads expose conflicts for S4, S10 and S13 (a GND track through pads, mounting-hole overlap). The routed tracks pre-date the real pads.</li>
 <li><b>Electrical:</b> keyboard VBUS source, 3.3&nbsp;V regulator headroom, module pull-ups and straps, audio coupling and gain.</li>

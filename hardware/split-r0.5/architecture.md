@@ -4,7 +4,7 @@
 
 **Control board, 220 × 150 mm:** 19 B10K pots, eight EC11 encoders with push contacts, 17 SPDT switches, power LED, three MCP23017 modules and two CD74HC4067 modules. Controls are above the PCB; modules and supporting components are underneath. Existing MCP-module address straps set 0x20, 0x21, 0x22.
 
-**Core board, 210 × 90 mm:** ESP32-S3 N16R8, PCM5102 DAC, TPA6132 headphone module, separate main-output jack and a few through-hole support components. Factory module electronics remain assembled. No ADC, audio input or MAX98357 speaker path.
+**Core board, 210 × 90 mm:** ESP32-S3 N16R8, PCM5102 DAC, separate 6.35 mm main-output jack (rear panel, wired). The TPA6132 headphone module is left out of R0.5 (2026-12-20) and a few through-hole support components. Factory module electronics remain assembled. No ADC, audio input or MAX98357 speaker path.
 
 ## 2. Soldered ribbon connection
 
@@ -65,7 +65,7 @@ All these carrier parts use through-hole footprints. Onboard module coupling/dec
 
 I²S uses ESP GPIO15 BCLK, GPIO16 LRCLK and GPIO17 TX. PCM5102 uses its PLL with SCK grounded and I²S format. Main audio is the left DAC channel; headphone audio is the right, independently scaled in firmware from the same mono synth signal. This preserves independent front-panel volume controls without analog audio on the ribbon.
 
-The DAC's built-in stereo jack therefore remains **inside the enclosure and unused**. A separate rear jack carries the left-channel main signal to tip and ring. The TPA6132 onboard jack is the rear headphone output. Its L−/R− inputs receive the attenuated right-channel signal; L+/R+ are returns. Module coupling and gain must be confirmed before release. TPA6132 is supplied from 3V3 so its CTRL pull-up cannot drive the ESP input above 3.3 V. Check available regulator current and dissipation with both headphone channels loaded.
+**R0.5 update (2026-12-20):** the headphone module (HP1) is left out; the text below describes the intended phones path for a later revision. The main output is a 6.35 mm mono TS panel jack, signal on the tip only. The DAC's built-in stereo jack therefore remains **inside the enclosure and unused**. A separate rear jack carries the left-channel main signal to tip and ring. The TPA6132 onboard jack is the rear headphone output. Its L−/R− inputs receive the attenuated right-channel signal; L+/R+ are returns. Module coupling and gain must be confirmed before release. TPA6132 is supplied from 3V3 so its CTRL pull-up cannot drive the ESP input above 3.3 V. Check available regulator current and dissipation with both headphone channels loaded.
 
 DAC XSMT uses GPIO41 and HP enable GPIO40. Remove or alter any module strap that hard-connects XSMT to a rail before GPIO control. There is no new external-audio path, overload LED or external mixer control.
 

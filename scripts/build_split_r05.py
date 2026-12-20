@@ -1,3 +1,9 @@
+"""Bootstrap generator for R0.5 (October 2026): built design-master.json, the CSVs and empty boards from the R0.4 data.
+
+SUPERSEDED: design-master.json and the two .kicad_pcb files are now the source of truth and have since been edited
+by later scripts (build_*_footprint_r05.py, build_module_footprints_r05.py, placement). Re-running this script would
+discard footprints and placement. Kept for history.
+"""
 from pathlib import Path
 import json,math,csv,uuid,copy
 import pcbnew as pcb
@@ -28,7 +34,8 @@ for c in cs:
   mi=int(ref[2:]);v={'VDD':'3V3','VSS':'GND','SDA':'I2C_SDA','SCL':'I2C_SCL','RESET':'IO_RESET','INTA':'PANEL_IRQ','INTB':None,**{f'A{i}':('3V3' if (mi-1)&(1<<i) else 'GND') for i in range(3)}}
   v.update({p:next((r['net'] for r in scan if r['module']==ref and r['port']==p),None) for p in ports})
   v.update({'GPA7':f'MUX_S{2*(mi-1)}' if mi<3 else None,'GPB7':f'MUX_S{2*(mi-1)+1}' if mi<3 else None});pins(c,v)
-  c['notes']='Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. Address straps 0x20..0x22.'
+  c['module_straps']={q['number']:q['net'] for q in c['pins'] if q['number'] in ('A0','A1','A2')};c['pins']=[q for q in c['pins'] if q['number'] not in ('A0','A1','A2')]
+  c['notes']='Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. A0-A2 are not on a header: set the 0R address straps on each module (module_straps) for 0x20..0x22.'
  if ref.startswith('MX'):
   mi=int(ref[2:]);pots=[p for p in controls if p['kind']=='pot'];v={'VCC':'3V3','GND':'GND','SIG':f'POT_ADC{mi}','EN':'GND',**{f'S{i}':f'MUX_S{i}' for i in range(4)}}
   for i in range(16):
@@ -52,9 +59,10 @@ for ref,bd,xy,net in [('CP2','control',[114,56],'3V3'),('CC2','core',[76,35],'SY
 add('LED2','Power LED','led','control',[208,135],[3,3],{'1':'GND','2':'PWR_LED'},'LED_THT:LED_D3.0mm',side='F')
 # Cathode to resistor, anode to 3V3: correct above logical assignment.
 pins(cs[-1],{'1':'PWR_LED','2':'3V3'})
-add('JMAIN','3.5mm MAIN output / MPN pending','connector','core',[144,5],[12,14],{'TIP':'MAIN_LINE','RING':'MAIN_LINE','SLEEVE':'GND'},notes='Physical jack exact pin mapping remains unresolved; no pads invented.')
+jm=add('JMAIN','6.35 mm mono main output jack (rear panel, wired)','connector','core',[144,5],[9.2,4.4],{},'Compact:Jack_6.35mm_PanelWire_TS',notes='User-supplied 6.35 mm jack mounted in the rear panel, two wires to the T/S pads. Mono TS: signal on tip only, so a mono plug cannot short the output through the ring contact.')
+jm['pins']=[dict(number='T',name='TIP',net='MAIN_LINE'),dict(number='S',name='SLEEVE',net='GND')]
 ribbon=['3V3','GND','I2C_SDA','GND','I2C_SCL','GND','POT_ADC1','GND','POT_ADC2','GND','PANEL_IRQ','GND']
-for ref,bd,xy in [('JPANEL','control',[135,139]),('JCORE','core',[95,78])]:add(ref,'12-way soldered ribbon','ribbon',bd,xy,[31,5],{i+1:n for i,n in enumerate(ribbon)},notes='2.54 mm single-row solder pads; 1.27 mm ribbon fans out. Red edge pin 1. Separate strain relief required.')
+for ref,bd,xy in [('JPANEL','control',[146,139]),('JCORE','core',[95,78])]:add(ref,'12-way soldered ribbon','ribbon',bd,xy,[31,5],{i+1:n for i,n in enumerate(ribbon)},notes='2.54 mm single-row solder pads; 1.27 mm ribbon fans out. Red edge pin 1. Separate strain relief required.')
 m=dict(revision='0.5',status='DETAILED_SPLIT_DESIGN_NOT_MANUFACTURING_READY',controls=controls,switches=switches,scan=scan,components=cs,ribbon=[dict(pin=i+1,net=n) for i,n in enumerate(ribbon)],boards={'control':dict(size=[220,150],holes=[[5,5],[110,5],[215,5],[5,145],[110,145],[215,145]]),'core':dict(size=[210,90],holes=[[5,5],[205,5],[5,85],[205,85]])},panel_holes=[[-8,-6],[228,-6],[-8,75],[228,75],[-8,156],[228,156]],case=dict(slope_deg=15,wood_thickness=18,pmma_thickness=3,aluminium_thickness=1,panel=[246,172],outside_width=266,outside_depth=172.139,front_panel_z=48),removed=['audio input','PCM1808','external input mixer pot and switch','overload LED','42 external contact pullups','per-pot RC networks','optional speaker amplifier'],notes=['Schematic functional module terminals are not verified physical pin numbers.','Only purchased part envelopes with supporting evidence are fixed; individual module models are reconstructed approximations.','USB host power path remains unresolved on ARCELI clone.','R0.4 tracks not reused across new board split.'])
 (O/'design-master.json').write_text(json.dumps(m,indent=2))
 for name,rows in [('ribbon',m['ribbon']),('controls',controls),('switches',switches),('scan',scan)]:
@@ -90,7 +98,7 @@ for bd,data in m['boards'].items():
   if c['side']=='B':fp.Flip(V(*c['xy']),False)
  for i,xy in enumerate(data['holes']):
   fp=pcb.FootprintLoad(str(lib/'MountingHole.pretty'),'MountingHole_3.2mm_M3');fp.SetReference('H'+str(i+1));fp.SetPosition(V(*xy));b.Add(fp)
- for i,xy in enumerate(([[117,133],[153,133]] if bd=='control' else [[77,84],[113,84]])):
+ for i,xy in enumerate(([[128,133],[164,133]] if bd=='control' else [[77,84],[113,84]])):
   fp=pcb.FootprintLoad(str(lib/'MountingHole.pretty'),'MountingHole_2.2mm_M2');fp.SetReference('HC'+str(i+1));fp.SetPosition(V(*xy));b.Add(fp)
  pcb.SaveBoard(str(folder/(bd+'.kicad_pcb')),b);(folder/(bd+'.kicad_pro')).write_text('{}')
 # Functional schematic per board, all net labels explicit; no falsely numbered module pins.

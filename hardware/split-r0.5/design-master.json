@@ -1550,15 +1550,15 @@
         }
       ],
       "xy": [
-        69,
-        99
+        127.5,
+        51.75
       ],
       "size": [
-        40,
-        17
+        40.64,
+        17.78
       ],
       "side": "B",
-      "footprint": null,
+      "footprint": "Compact:CD74HC4067_HW-178_Module",
       "notes": "",
       "uuid": "2d184c0d-a84f-5870-b8c0-349be2636998",
       "board": "control"
@@ -1691,18 +1691,19 @@
         }
       ],
       "xy": [
-        69,
-        121
+        165.75,
+        49.5
       ],
       "size": [
-        40,
-        17
+        40.64,
+        17.78
       ],
       "side": "B",
-      "footprint": null,
+      "footprint": "Compact:CD74HC4067_HW-178_Module",
       "notes": "",
       "uuid": "4c6c8f1f-836e-52fd-bd5c-a62c4d994cf0",
-      "board": "control"
+      "board": "control",
+      "rot": 90.0
     },
     {
       "ref": "E1",
@@ -2726,21 +2727,6 @@
           "net": null
         },
         {
-          "number": "A0",
-          "name": "A0",
-          "net": "GND"
-        },
-        {
-          "number": "A1",
-          "name": "A1",
-          "net": "GND"
-        },
-        {
-          "number": "A2",
-          "name": "A2",
-          "net": "GND"
-        },
-        {
           "number": "GPA0",
           "name": "GPA0",
           "net": "E1_A"
@@ -2822,18 +2808,24 @@
         }
       ],
       "xy": [
-        78,
-        32
+        41.25,
+        65.25
       ],
       "size": [
-        65,
-        19
+        65.3,
+        19.4
       ],
       "side": "B",
-      "footprint": null,
-      "notes": "Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. Address straps 0x20..0x22.",
+      "footprint": "Compact:MCP23017_Module_65x19_1x20_2x7",
+      "notes": "Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. A0-A2 are not on a header: set the 0R address straps on each module (module_straps) for 0x20..0x22.",
       "uuid": "f1eb2cbc-c1b4-5b95-87f1-046f46bb84af",
-      "board": "control"
+      "board": "control",
+      "module_straps": {
+        "A0": "GND",
+        "A1": "GND",
+        "A2": "GND"
+      },
+      "rot": 270.0
     },
     {
       "ref": "IO2",
@@ -2875,21 +2867,6 @@
           "number": "INTB",
           "name": "INTB",
           "net": null
-        },
-        {
-          "number": "A0",
-          "name": "A0",
-          "net": "3V3"
-        },
-        {
-          "number": "A1",
-          "name": "A1",
-          "net": "GND"
-        },
-        {
-          "number": "A2",
-          "name": "A2",
-          "net": "GND"
         },
         {
           "number": "GPA0",
@@ -2973,18 +2950,23 @@
         }
       ],
       "xy": [
-        78,
-        55
+        60,
+        124.5
       ],
       "size": [
-        65,
-        19
+        65.3,
+        19.4
       ],
       "side": "B",
-      "footprint": null,
-      "notes": "Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. Address straps 0x20..0x22.",
+      "footprint": "Compact:MCP23017_Module_65x19_1x20_2x7",
+      "notes": "Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. A0-A2 are not on a header: set the 0R address straps on each module (module_straps) for 0x20..0x22.",
       "uuid": "97dd55a2-f9da-5dab-828f-fc3925724503",
-      "board": "control"
+      "board": "control",
+      "module_straps": {
+        "A0": "3V3",
+        "A1": "GND",
+        "A2": "GND"
+      }
     },
     {
       "ref": "IO3",
@@ -3026,21 +3008,6 @@
           "number": "INTB",
           "name": "INTB",
           "net": null
-        },
-        {
-          "number": "A0",
-          "name": "A0",
-          "net": "GND"
-        },
-        {
-          "number": "A1",
-          "name": "A1",
-          "net": "3V3"
-        },
-        {
-          "number": "A2",
-          "name": "A2",
-          "net": "GND"
         },
         {
           "number": "GPA0",
@@ -3124,18 +3091,24 @@
         }
       ],
       "xy": [
-        78,
-        78
+        104.25,
+        99
       ],
       "size": [
-        65,
-        19
+        65.3,
+        19.4
       ],
       "side": "B",
-      "footprint": null,
-      "notes": "Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. Address straps 0x20..0x22.",
+      "footprint": "Compact:MCP23017_Module_65x19_1x20_2x7",
+      "notes": "Internal pull-ups enabled for 14 safe inputs; A7/B7 outputs only. IOCON open-drain interrupt. A0-A2 are not on a header: set the 0R address straps on each module (module_straps) for 0x20..0x22.",
       "uuid": "ffa44ac7-4e8b-5ce0-bd06-7005d6fe0273",
-      "board": "control"
+      "board": "control",
+      "module_straps": {
+        "A0": "GND",
+        "A1": "3V3",
+        "A2": "GND"
+      },
+      "rot": 270.0
     },
     {
       "ref": "MCU1",
@@ -3211,17 +3184,18 @@
       ],
       "xy": [
         30,
-        31
+        28.37
       ],
       "size": [
-        31,
-        62
+        25.4,
+        62.74
       ],
       "side": "F",
-      "footprint": null,
+      "footprint": "Compact:ESP32-S3-DevKitC-1_Module",
       "notes": "Native USB host uses module ports. Host VBUS / USB-C role / current capability UNVERIFIED. No external USB data branch. Module USB supplies SYS_5V only after power-path verification.",
       "uuid": "ee69afe4-ccdd-5844-a622-35af5b5d1e3e",
-      "board": "core"
+      "board": "core",
+      "rot": 180.0
     },
     {
       "ref": "DAC1",
@@ -3285,11 +3259,11 @@
         42
       ],
       "size": [
-        30,
-        23
+        31.6,
+        17.1
       ],
       "side": "F",
-      "footprint": null,
+      "footprint": "Compact:PCM5102_GY-PCM5102_Module",
       "notes": "L=main mono, R=phones mono independently scaled in firmware. Built-in DAC stereo jack unused and internal. H3 strap must not fight XSMT GPIO.",
       "uuid": "89133d9f-6815-5777-bb8c-e1fdf8bed6bf",
       "board": "core"
@@ -3361,9 +3335,10 @@
       ],
       "side": "F",
       "footprint": null,
-      "notes": "3V3 supply; L-/R- input, L+/R+ ground. Onboard phones jack used. Verify coupling and gain.",
+      "notes": "Left out of R0.5 (user, 2026-12-20): no footprint, no rear opening. Symbol kept as DNP so it can be added later. 3V3 supply; L-/R- input, L+/R+ ground. Onboard phones jack used. Verify coupling and gain.",
       "uuid": "ec9cc1a4-fbbc-55de-a44d-67091226a259",
-      "board": "core"
+      "board": "core",
+      "fitted": false
     },
     {
       "ref": "RP1",
@@ -3372,8 +3347,8 @@
       "board": "control",
       "sheet": "control",
       "xy": [
-        200,
-        124
+        204.75,
+        135
       ],
       "size": [
         6.3,
@@ -3393,7 +3368,8 @@
           "name": "2",
           "net": "GND"
         }
-      ]
+      ],
+      "rot": 90.0
     },
     {
       "ref": "RP2",
@@ -3402,8 +3378,8 @@
       "board": "control",
       "sheet": "control",
       "xy": [
-        114,
-        24
+        89.25,
+        137.25
       ],
       "size": [
         6.3,
@@ -3423,7 +3399,8 @@
           "name": "2",
           "net": "3V3"
         }
-      ]
+      ],
+      "rot": 180.0
     },
     {
       "ref": "RP3",
@@ -3432,8 +3409,8 @@
       "board": "control",
       "sheet": "control",
       "xy": [
-        114,
-        30
+        155.25,
+        129
       ],
       "size": [
         6.3,
@@ -3453,7 +3430,8 @@
           "name": "2",
           "net": "3V3"
         }
-      ]
+      ],
+      "rot": 90.0
     },
     {
       "ref": "RP4",
@@ -3462,8 +3440,8 @@
       "board": "control",
       "sheet": "control",
       "xy": [
-        114,
-        36
+        106.5,
+        135
       ],
       "size": [
         6.3,
@@ -3483,7 +3461,8 @@
           "name": "2",
           "net": "3V3"
         }
-      ]
+      ],
+      "rot": 180.0
     },
     {
       "ref": "RP5",
@@ -3792,8 +3771,8 @@
       "board": "control",
       "sheet": "control",
       "xy": [
-        114,
-        46
+        154.5,
+        55.5
       ],
       "size": [
         4,
@@ -3813,7 +3792,8 @@
           "name": "2",
           "net": "GND"
         }
-      ]
+      ],
+      "rot": 90.0
     },
     {
       "ref": "CC1",
@@ -3852,8 +3832,8 @@
       "board": "control",
       "sheet": "control",
       "xy": [
-        114,
-        56
+        168.75,
+        137.25
       ],
       "size": [
         5,
@@ -3937,7 +3917,7 @@
     },
     {
       "ref": "JMAIN",
-      "value": "3.5mm MAIN output / MPN pending",
+      "value": "6.35 mm mono main output jack (rear panel, wired)",
       "kind": "connector",
       "board": "core",
       "sheet": "core",
@@ -3946,25 +3926,20 @@
         5
       ],
       "size": [
-        12,
-        14
+        9.2,
+        4.4
       ],
       "side": "F",
-      "footprint": null,
-      "notes": "Physical jack exact pin mapping remains unresolved; no pads invented.",
+      "footprint": "Compact:Jack_6.35mm_PanelWire_TS",
+      "notes": "User-supplied 6.35 mm jack mounted in the rear panel, two wires to the T/S pads. Mono TS: signal on tip only, so a mono plug cannot short the output through the ring contact.",
       "pins": [
         {
-          "number": "TIP",
+          "number": "T",
           "name": "TIP",
           "net": "MAIN_LINE"
         },
         {
-          "number": "RING",
-          "name": "RING",
-          "net": "MAIN_LINE"
-        },
-        {
-          "number": "SLEEVE",
+          "number": "S",
           "name": "SLEEVE",
           "net": "GND"
         }
@@ -3977,7 +3952,7 @@
       "board": "control",
       "sheet": "control",
       "xy": [
-        135,
+        146,
         139
       ],
       "size": [
@@ -4048,7 +4023,8 @@
           "name": "12",
           "net": "GND"
         }
-      ]
+      ],
+      "rot": 180.0
     },
     {
       "ref": "JCORE",

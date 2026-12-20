@@ -41,11 +41,11 @@ def label(t,loc,size,group,flip=False,ang=0,parent=None):
  if parent:ob.parent=parents[parent]
  return ob
 for l in s['labels']:label(l['text'],(l['x'],l['y'],l['z']),l['size'],l['board'],l.get('flip',False),l.get('angle',0),l['board'])
-for t,x,z in [('POWER / UART',52,30),('USB MIDI HOST',64,35),('MAIN',172,30),('PHONES',201,30)]:
+for t,x,z in [('USB',57.45,32),('MAIN OUT',172,33)]:
  ob=label(t,(x,DEP+.02,z),1.8,'case');ob.rotation_euler=(math.pi/2,0,math.pi)
 # Ribbon with 12 individual insulated conductors, fanned into solder pads at each end.
 for i in range(12):
- x=(i-5.5)*2.54;start=trans@Vector((135+x,-139,-.3));end=Vector((28+95+x,DEP-7-78,11.7));mid=(i-5.5)*1.27;pts=[start,trans@Vector((135+mid,-133,-1)),Vector((145+mid,55,23)),Vector((123+mid,DEP-7-84,12.6)),end]
+ x=(i-5.5)*2.54;start=trans@Vector((146+x,-139,-.3));end=Vector((28+95+x,DEP-7-78,11.7));mid=(i-5.5)*1.27;pts=[start,trans@Vector((146+mid,-133,-1)),Vector((145+mid,55,23)),Vector((123+mid,DEP-7-84,12.6)),end]
  cu=bpy.data.curves.new('Ribbon conductor','CURVE');cu.dimensions='3D';cu.resolution_u=16;cu.bevel_depth=.62;cu.bevel_resolution=3;sp=cu.splines.new('BEZIER');sp.bezier_points.add(len(pts)-1)
  for bp,pt in zip(sp.bezier_points,pts):bp.co=pt;bp.handle_left_type='AUTO';bp.handle_right_type='AUTO'
  ob=bpy.data.objects.new('Ribbon_'+str(i+1),cu);bpy.context.collection.objects.link(ob);ob.data.materials.append(mat((.6,.025,.02,1) if i==0 else (.42,.44,.47,1)));groups[ob.name]='cable'

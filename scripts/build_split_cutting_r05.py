@@ -7,8 +7,10 @@ def svg(name,w,h,items):
  (O/(name+'.svg')).write_text(text)
 svg('PMMA-front-CUT-PROVISIONAL',W,front-3.5,[f'<rect x="0" y="0" width="{W}" height="{front-3.5}"/>'])
 items=[f'<rect x="0" y="0" width="{W}" height="{back-3.5}"/>']
-for x in [52,64]:items.append(f'<rect x="{x-16.2-5}" y="{back-3.5-(16-3.3)-6}" width="10" height="6"/>')
-for x,z in [(172,14.1),(201,20.7)]:items.append(f'<circle cx="{x-16.2}" cy="{back-3.5-(z-3.3)}" r="3.6"/>')
+# One 24 x 10 mm slot (r 1 mm corners) for both ESP32 USB-C plugs, ports at x 52.4 / 62.5, centre z 23.3
+# (module on 8.5 mm sockets); 9.7 mm hole for a standard 6.35 mm panel jack (3/8-32 UNEF bushing) at x 172, z 24.
+items.append(f'<rect x="{57.45-12-16.2}" y="{back-3.5-(28.3-3.3)}" width="24" height="10" rx="1"/>')
+items.append(f'<circle cx="{172-16.2}" cy="{back-3.5-(24-3.3)}" r="4.85"/>')
 # These files use bottom-left-like engineering coordinates, mark orientation in accompanying README.
 svg('PMMA-rear-CUT-PROVISIONAL',W,back-3.5,items)
 items=[f'<rect x="0" y="0" width="{W}" height="{D-6.4}"/>']

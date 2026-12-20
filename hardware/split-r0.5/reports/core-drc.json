@@ -1,10 +1,736 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-10-27T18:14:40+0100",
-    "kicad_version": "9.0.6",
+    "date": "2026-12-20T16:55:49",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
     "schematic_parity": [],
     "source": "core.kicad_pcb",
-    "unconnected_items": [],
-    "violations": []
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad XSMT [DAC_MUTE_N] of DAC1",
+                    "pos": {
+                        "x": 109.29,
+                        "y": 34.75
+                    },
+                    "uuid": "8033daef-2fd1-46e8-9a51-3e02df391b89"
+                },
+                {
+                    "description": "PTH pad GPIO41 [DAC_MUTE_N] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 43.23
+                    },
+                    "uuid": "4bcf36a9-be32-413e-ab3a-7d31e26a422d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [DAC_MUTE_N] of RA6",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 54.0
+                    },
+                    "uuid": "1565bd23-bc05-4713-b2ae-d5b7456174c4"
+                },
+                {
+                    "description": "PTH pad XSMT [DAC_MUTE_N] of DAC1",
+                    "pos": {
+                        "x": 109.29,
+                        "y": 34.75
+                    },
+                    "uuid": "8033daef-2fd1-46e8-9a51-3e02df391b89"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GND [GND] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 5.13
+                    },
+                    "uuid": "b43e3e99-bfac-4df3-9442-06c794623c97"
+                },
+                {
+                    "description": "PTH pad GND [GND] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 7.67
+                    },
+                    "uuid": "7f1d1496-6430-41d4-9dff-d174cc01aa15"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GND [GND] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 58.47
+                    },
+                    "uuid": "b4babc32-bcfb-4e2e-bc28-7dcf4a67917f"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 10.0000 mm",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 77.0
+                    },
+                    "uuid": "80e6a8ad-e14e-4cd3-91b2-3f27eab8340e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GND [GND] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 5.13
+                    },
+                    "uuid": "ecd50bcd-b1c5-44da-8a44-8a077da81c07"
+                },
+                {
+                    "description": "PTH pad GND [GND] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 5.13
+                    },
+                    "uuid": "b43e3e99-bfac-4df3-9442-06c794623c97"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GND [GND] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 5.13
+                    },
+                    "uuid": "ecd50bcd-b1c5-44da-8a44-8a077da81c07"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 30.5000 mm",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 67.0
+                    },
+                    "uuid": "704d25d3-d08b-4689-a800-b003f0bc6934"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad SCK [GND] of DAC1",
+                    "pos": {
+                        "x": 97.75,
+                        "y": 35.59
+                    },
+                    "uuid": "55d9cf61-f12b-4159-8877-dd818768034d"
+                },
+                {
+                    "description": "PTH pad GND [GND] of DAC1",
+                    "pos": {
+                        "x": 97.75,
+                        "y": 45.75
+                    },
+                    "uuid": "2613cbec-fbd7-4b16-9fc7-3074cef63154"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad SCK [GND] of DAC1",
+                    "pos": {
+                        "x": 97.75,
+                        "y": 35.59
+                    },
+                    "uuid": "55d9cf61-f12b-4159-8877-dd818768034d"
+                },
+                {
+                    "description": "PTH pad FMT [GND] of DAC1",
+                    "pos": {
+                        "x": 111.83,
+                        "y": 34.75
+                    },
+                    "uuid": "11edb96b-c91d-4577-a683-9ceae1eed8ed"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad FMT [GND] of DAC1",
+                    "pos": {
+                        "x": 111.83,
+                        "y": 34.75
+                    },
+                    "uuid": "11edb96b-c91d-4577-a683-9ceae1eed8ed"
+                },
+                {
+                    "description": "PTH pad GND [GND] of DAC1",
+                    "pos": {
+                        "x": 116.91,
+                        "y": 34.75
+                    },
+                    "uuid": "7a86a59a-a27d-463a-b4b2-dc4727f7d179"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GND [GND] of DAC1",
+                    "pos": {
+                        "x": 116.91,
+                        "y": 34.75
+                    },
+                    "uuid": "7a86a59a-a27d-463a-b4b2-dc4727f7d179"
+                },
+                {
+                    "description": "PTH pad GND [GND] of DAC1",
+                    "pos": {
+                        "x": 121.99,
+                        "y": 34.75
+                    },
+                    "uuid": "a5e8f7a1-78fe-4c30-86e5-ef15ac1c81ee"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GND [GND] of DAC1",
+                    "pos": {
+                        "x": 121.99,
+                        "y": 34.75
+                    },
+                    "uuid": "a5e8f7a1-78fe-4c30-86e5-ef15ac1c81ee"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 8.0000 mm",
+                    "pos": {
+                        "x": 120.25,
+                        "y": 54.0
+                    },
+                    "uuid": "114411a0-eafd-42cb-b9a5-44e8ab2b7bbc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of JMAIN",
+                    "pos": {
+                        "x": 146.54,
+                        "y": 5.0
+                    },
+                    "uuid": "d21845db-48a0-4c3e-aa06-62cbbd444e87"
+                },
+                {
+                    "description": "PTH pad GND [GND] of DAC1",
+                    "pos": {
+                        "x": 121.99,
+                        "y": 34.75
+                    },
+                    "uuid": "a5e8f7a1-78fe-4c30-86e5-ef15ac1c81ee"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [POT_ADC1_FILTER] on F.Cu, length 14.5000 mm",
+                    "pos": {
+                        "x": 68.5,
+                        "y": 65.5
+                    },
+                    "uuid": "07c46154-1806-4b77-b7a2-a7e0490490d4"
+                },
+                {
+                    "description": "PTH pad GPIO4 [POT_ADC1_FILTER] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 50.85
+                    },
+                    "uuid": "bb974c65-15e1-4e8e-9ed2-fb4de14603c1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO5 [POT_ADC2_FILTER] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 48.31
+                    },
+                    "uuid": "950f1fef-54cb-4964-9d8b-70a691a035f4"
+                },
+                {
+                    "description": "Track [POT_ADC2_FILTER] on F.Cu, length 1.5000 mm",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 77.0
+                    },
+                    "uuid": "3028599f-eef4-41e4-84ca-b77ceb75862d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO15 [I2S_BCLK] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 40.69
+                    },
+                    "uuid": "6493bbc0-6a9d-4bcf-91ed-fb978f1a1d50"
+                },
+                {
+                    "description": "PTH pad BCK [I2S_BCLK] of DAC1",
+                    "pos": {
+                        "x": 97.75,
+                        "y": 38.13
+                    },
+                    "uuid": "9c466268-c95a-4159-b7ec-ea4d530a1a87"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO17 [I2S_TX] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 35.61
+                    },
+                    "uuid": "2031b58b-81f3-4e74-b107-6e3eca100cd5"
+                },
+                {
+                    "description": "PTH pad DIN [I2S_TX] of DAC1",
+                    "pos": {
+                        "x": 97.75,
+                        "y": 40.67
+                    },
+                    "uuid": "0cf2ac8b-7418-4997-bf04-549e2b6a658d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO16 [I2S_LRCLK] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 38.15
+                    },
+                    "uuid": "cdedaba8-28ee-4d09-b7d9-dc434887416c"
+                },
+                {
+                    "description": "PTH pad LCK [I2S_LRCLK] of DAC1",
+                    "pos": {
+                        "x": 97.75,
+                        "y": 43.21
+                    },
+                    "uuid": "acade57e-88e9-411c-8cfc-3916ea3bb184"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad OUTL [MAIN_RAW] of DAC1",
+                    "pos": {
+                        "x": 124.53,
+                        "y": 34.75
+                    },
+                    "uuid": "646614d9-29d1-41a0-a280-1580adaaaf9e"
+                },
+                {
+                    "description": "PTH pad 1 [MAIN_RAW] of RA3",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 35.0
+                    },
+                    "uuid": "2f1460fe-5832-475d-8c9c-66e3bc8e9ca8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad OUTR [PHONES_RAW] of DAC1",
+                    "pos": {
+                        "x": 119.45,
+                        "y": 34.75
+                    },
+                    "uuid": "0c8757dd-ff74-4696-a3e7-db7c12ed7624"
+                },
+                {
+                    "description": "PTH pad 1 [PHONES_RAW] of RA4",
+                    "pos": {
+                        "x": 145.0,
+                        "y": 54.0
+                    },
+                    "uuid": "9c47627e-3b4b-4b03-a634-344cf3dcd7b9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 5V [SYS_5V] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 7.67
+                    },
+                    "uuid": "91eae676-302d-4225-b7d9-6351b13c1f02"
+                },
+                {
+                    "description": "PTH pad 1 [SYS_5V] of CC2",
+                    "pos": {
+                        "x": 76.0,
+                        "y": 35.0
+                    },
+                    "uuid": "226b06c0-613e-42aa-a33a-965d6a5c6a53"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [SYS_5V] of CC2",
+                    "pos": {
+                        "x": 76.0,
+                        "y": 35.0
+                    },
+                    "uuid": "226b06c0-613e-42aa-a33a-965d6a5c6a53"
+                },
+                {
+                    "description": "PTH pad VIN [SYS_5V] of DAC1",
+                    "pos": {
+                        "x": 97.75,
+                        "y": 48.29
+                    },
+                    "uuid": "e802fad2-658b-4efa-a3ce-64bc01c977c2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO10 [PANEL_IRQ] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 20.37
+                    },
+                    "uuid": "1a9cc34b-4128-48c6-b725-1a7c4cba39f8"
+                },
+                {
+                    "description": "Track [PANEL_IRQ] on F.Cu, length 8.5000 mm",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 57.0
+                    },
+                    "uuid": "a69f560e-53c0-4367-a097-c225af131489"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3V3 [3V3] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 55.93
+                    },
+                    "uuid": "a08272c0-fee9-4772-b108-eca768db7c81"
+                },
+                {
+                    "description": "PTH pad 3V3 [3V3] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 58.47
+                    },
+                    "uuid": "5dcf5fed-0676-4d5e-8666-fe39564f4cb6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [3V3] on F.Cu, length 11.2500 mm",
+                    "pos": {
+                        "x": 77.25,
+                        "y": 36.5
+                    },
+                    "uuid": "ce05530a-6151-4df1-8b7a-eed8a00d7057"
+                },
+                {
+                    "description": "PTH pad 3V3 [3V3] of MCU1",
+                    "pos": {
+                        "x": 41.43,
+                        "y": 55.93
+                    },
+                    "uuid": "a08272c0-fee9-4772-b108-eca768db7c81"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad T [MAIN_LINE] of JMAIN",
+                    "pos": {
+                        "x": 141.46,
+                        "y": 5.0
+                    },
+                    "uuid": "9f598dec-bfba-4e3a-8ea0-2c0016ff3132"
+                },
+                {
+                    "description": "PTH pad 2 [MAIN_LINE] of RA3",
+                    "pos": {
+                        "x": 149.16,
+                        "y": 35.0
+                    },
+                    "uuid": "ac70f91f-c660-4019-8a6f-7f38af0701f0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO1 [I2C_SDA] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 50.85
+                    },
+                    "uuid": "7066a9f0-c198-48b3-8839-d8a24c999e52"
+                },
+                {
+                    "description": "PTH pad 3 [I2C_SDA] of JCORE",
+                    "pos": {
+                        "x": 86.11,
+                        "y": 78.0
+                    },
+                    "uuid": "40e21faa-939e-4903-b213-f6456c08e246"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO2 [I2C_SCL] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 48.31
+                    },
+                    "uuid": "31241b7d-51c9-4e24-b61a-f6c6f5701ca0"
+                },
+                {
+                    "description": "PTH pad 5 [I2C_SCL] of JCORE",
+                    "pos": {
+                        "x": 91.19,
+                        "y": 78.0
+                    },
+                    "uuid": "73ceb66d-2f24-4064-91b8-43a8eab0f10a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad GPIO40 [HP_EN] of MCU1",
+                    "pos": {
+                        "x": 18.57,
+                        "y": 40.69
+                    },
+                    "uuid": "381445e2-028c-4dab-b894-742774366c82"
+                },
+                {
+                    "description": "PTH pad 1 [HP_EN] of RA7",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 62.0
+                    },
+                    "uuid": "2a629503-93cc-49e7-a7ee-88df1e8aae44"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "7c48ebf3-4599-497f-bc3d-011fda57af32"
+                },
+                {
+                    "description": "Segment of MCU1 on F.Silkscreen",
+                    "pos": {
+                        "x": 17.3,
+                        "y": 59.74
+                    },
+                    "uuid": "57176f5b-2a14-4930-a8a3-957ad1d41bb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "7c48ebf3-4599-497f-bc3d-011fda57af32"
+                },
+                {
+                    "description": "Segment of MCU1 on F.Silkscreen",
+                    "pos": {
+                        "x": 42.7,
+                        "y": -3.0
+                    },
+                    "uuid": "f5c22c56-b39e-4a55-a21e-a06999b9a02e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
 }

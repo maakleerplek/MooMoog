@@ -22,9 +22,12 @@ PADMAP = {'pot': {'LOW': '1', 'WIPER': '2', 'HIGH': '3'}, 'switch': {'ON': '1', 
 for name in master['boards']:
     board = pcb.LoadBoard(str(OUT / name / (name + '.kicad_pcb')))
     footprints = {f.GetReference(): f for f in board.GetFootprints()}
-    missing, wrong, present, padless = [], [], [], []
+    missing, wrong, present, padless, not_fitted = [], [], [], [], []
     for component in master['components']:
         if component['board'] != name:
+            continue
+        if component.get('fitted') is False:      # deliberately left out (e.g. HP1 in R0.5): listed, not counted
+            not_fitted.append(component['ref'])
             continue
         ref = component['ref']
         footprint = footprints.get(ref)
@@ -52,6 +55,7 @@ for name in master['boards']:
         'missing_terminals': missing,
         'wrong_net_terminals': wrong,
         'padless_components': padless,
+        'not_fitted': not_fitted,
         'drc_unconnected_existing_pads': len(drc.get('unconnected_items', [])),
         'drc_scope_warning': 'Zero DRC unconnected items cannot account for missing pads.',
     }

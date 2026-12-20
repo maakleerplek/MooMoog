@@ -39,6 +39,7 @@ for bd,data in m['boards'].items():
 # Detailed component pieces and markings. Pin locations on unknown modules are visual approximations only.
 labels=[]
 for c in m['components']:
+ if c.get('fitted') is False:continue
  ref=c['ref'];bd=c['board'];w,d=c['size'];k=c['kind'];pieces=[];local_labels=[]
  def put(sh,col):pieces.append((sh,col))
  def mark(t,x,y,z,size=1):local_labels.append(dict(text=t,x=x,y=y,z=z,size=size))
@@ -73,21 +74,21 @@ for c in m['components']:
   put(box(w,d,1.1,-w/2,-d/2),'tan');put(box(w,d,5.5,-w/2,-d/2,1.1).cut(box(2,7,1,-1,-3.5,5.7)),'metal');put(box(1.5,3.8,5,-.75,-1.9,6.5),'black')
   for y in [-4,0,4]:put(box(.7,.5,4,-.35,y-.25,-3),'metal')
  elif k=='module':
-  z=8 if bd=='control' else 5;board=box(w,d,1.6,-w/2,-d/2,z);put(board,'blue' if ref!='MCU1' else 'black')
+  z=8.5;board=box(w,d,1.6,-w/2,-d/2,z)   # all modules sit on 8.5 mm female header sockets;put(board,'blue' if ref!='MCU1' else 'black')
   if ref.startswith('IO'):
-   for i in range(20):terminal(-17+i*2.54,-6,z-5,8)
-   for x in [-29,-26.46]:
-    for i in range(7):terminal(x,-7.62+i*2.54,z-5,8)
-   chip(9,1,z+1.6,10,5.3,14);mark('MCP23017',9,1,z+2.73,1.2);mark('0x'+str(20+int(ref[-1])-1),22,5,z+1.63,1.3)
-   for i in range(5):smd(-10+i*3,4,z+1.6)
-   for i in range(3):smd(22+i*3,0,z+1.6,col='tan')
+   for i in range(20):terminal(-30.42+i*2.54,-7.62,z-8.5,10)
+   for x in [26.73,29.27]:
+    for i in range(7):terminal(x,-7.62+i*2.54,z-8.5,10)
+   chip(-3,1,z+1.6,10,5.3,14);mark('MCP23017',-3,1,z+2.73,1.2);mark('0x'+str(20+int(ref[-1])-1),12,5,z+1.63,1.3)
+   for i in range(4):smd(7+i*3,4,z+1.6)
+   for i in range(3):smd(-24+i*3,4,z+1.6,col='tan')
   elif ref.startswith('MX'):
-   for i in range(16):terminal((i-7.5)*2.54,-6,z-5,8)
-   for i in range(8):terminal((i-3.5)*2.54,6,z-5,8)
+   for i in range(16):terminal(-19.05+i*2.54,7.62,z-8.5,10)
+   for i in range(8):terminal(-8.89+i*2.54,-7.62,z-8.5,10)
    chip(0,0,z+1.6,8,4.4,12);mark('4067',0,0,z+2.73,1.3);smd(14,2,z+1.6,col='tan')
   elif ref=='MCU1':
-   for x in [-12.7,12.7]:
-    for i in range(22):terminal(x,(i-10.5)*2.54,z-3.5,7)
+   for x in [-11.43,11.43]:
+    for i in range(22):terminal(x,30.1-i*2.54,z-8.5,10)
    # PCB antenna at front, shielded module next to it, twin USB-C at rear.
    put(box(18,25,1,-9,-2,z+1.6),'black');put(box(17.2,18,2.4,-8.6,-1,z+2.6),'metal');mark('ESP32-S3',0,9,z+5.03,2);mark('N16R8',0,5.5,z+5.03,1.25)
    for i in range(5):put(box(1,6,.06,-7+i*3,21,z+2.65),'gold')
@@ -98,8 +99,9 @@ for c in m['components']:
    for i in range(9):smd(-8+(i%3)*4,-11+(i//3)*3,z+1.6,col='tan' if i%2 else 'black')
    mark('USB',-6,-23,z+1.65,1);mark('UART',6,-23,z+1.65,1)
   elif ref=='DAC1':
-   for i in range(6):terminal(-11,(i-2.5)*2.54,z-3.5,7)
-   chip(0,0,z+1.6,9.7,4.4,14);mark('PCM5102',0,0,z+2.75,1.25);jack(8,-5,z+1.6)
+   for i in range(6):terminal(-14.25,6.41-i*2.54,z-8.5,10)
+   for i in range(9):terminal(-7.79+i*2.54,7.25,z-8.5,10)
+   chip(-2,0,z+1.6,9.7,4.4,14);mark('PCM5102',-2,0,z+2.75,1.25);jack(10.55,-4,z+1.6)
    for i in range(8):smd(-7+(i%4)*3,5+(i//4)*3,z+1.6,col='tan' if i%2 else 'black')
    mark('DAC / INTERNAL',0,-10,z+1.65,.8)
   elif ref=='HP1':
@@ -120,22 +122,23 @@ for c in m['components']:
  elif k=='led':
   put(cyl(1.5,3,0,0,16),'red');put(Part.makeSphere(1.5,V(0,0,19)),'red')
   for x in [0,2.54]:put(cyl(.25,17,x,0,-1),'metal')
- elif k=='connector':jack(0,-2,0)
+ elif k=='connector':
+  for x in [-2.54,2.54]:put(cyl(.45,6,x,0,-1),'metal')   # wire ends to the panel jack
  elif k=='ribbon':
   for i in range(12):put(cyl(.95,.08,(i-5.5)*2.54,0,.02).cut(cyl(.5,.2,(i-5.5)*2.54,0,-.02)),'gold')
- if ref in ['MCU1','HP1','JMAIN']:
-  for sh,col in pieces:sh.rotate(V(0,0,0),V(0,0,1),180)
-  for ll in local_labels:ll['x']=-ll['x'];ll['y']=-ll['y'];ll['angle']=180
+ phi=c.get('rot',0)*(1 if c['side']=='F' else -1)   # KiCad orientation; underside parts are mirrored in Y first
  # Save individual detailed WRL models and scene parts in board-local coordinates.
  blocks=['#VRML V2.0 utf8\n']
  for idx,(sh,color) in enumerate(pieces):
   vs,ts=sh.tessellate(.12);col=colors[color];coords=', '.join(' '.join(str(round(t/2.54,6)) for t in (v.x,v.y,v.z)) for v in vs);faces=', '.join(' '.join(map(str,list(t)+[-1])) for t in ts)
   blocks.append('Shape { appearance Appearance { material Material { diffuseColor '+' '.join(map(str,col[:3]))+' } } geometry IndexedFaceSet { coord Coordinate { point [ '+coords+' ] } coordIndex [ '+faces+' ] } }')
-  sh=sh.copy()
+  sh=sh.copy();sh.rotate(V(0,0,0),V(0,0,1),phi)
   if c['side']=='B':sh.rotate(V(0,0,0),V(1,0,0),180)
   sh.translate(V(c['xy'][0],-c['xy'][1],1.6 if c['side']=='F' else 0));record(ref+'_'+str(idx),sh,color,bd,bd)
  (H/bd/'models'/f'{ref}.wrl').write_text('\n'.join(blocks))
  for l in local_labels:
+  if phi:
+   a=math.radians(phi);l['x'],l['y']=l['x']*math.cos(a)-l['y']*math.sin(a),l['x']*math.sin(a)+l['y']*math.cos(a);l['angle']=phi
   if c['side']=='B':l['y']=-l['y'];l['z']=-l['z'];l['flip']=True
   l['x']+=c['xy'][0];l['y']-=c['xy'][1];l['z']+=1.6 if c['side']=='F' else 0;l['board']=bd;labels.append(l)
  labels.append(dict(text=ref,x=c['xy'][0],y=-c['xy'][1]+d/2+1.8,z=1.65 if c['side']=='F' else -.05,size=1.2,board=bd,flip=c['side']=='B'))
@@ -173,9 +176,13 @@ for name,x in [('left',0),('right',248)]:
 # PMMA panels fit rebates with design clearance. Final kerf allowance belongs to fabricator.
 frontp=box(233.6,3,front-3.5,16.2,0,3.3);rearp=box(233.6,3,back-3.5,16.2,DEP-3,3.3)
 # Connector openings are provisional: native USB + UART; separate main and headphone jack.
-for x,wid in [(52,10),(64,10)]:rearp=rearp.cut(box(wid,5,6,x-wid/2,DEP-4,16))
-for x,zz in [(172,14.1),(201,20.7)]:
- hole=Part.makeCylinder(3.6,5,V(x,DEP-4,zz),V(0,1,0));rearp=rearp.cut(hole)
+# One 24 x 10 mm slot for both USB-C plugs (ESP32 ports at x 52.4 / 62.5, centre z 23.3 on 8.5 mm sockets) and a
+# 9.7 mm hole for a standard 6.35 mm panel jack (3/8-32 UNEF bushing) at z 24. No headphone opening (HP1 left out).
+rearp=rearp.cut(box(24,5,10,57.45-12,DEP-4,18.3))
+rearp=rearp.cut(Part.makeCylinder(4.85,5,V(172,DEP-4,24),V(0,1,0)))
+jk=Part.makeCylinder(4.75,8,V(172,DEP-6,24),V(0,1,0)).fuse(Part.makeCylinder(6.4,2.2,V(172,DEP+0.05,24),V(0,1,0)))
+jk=jk.fuse(box(16,26,14,172-8,DEP-3.2-26,24-7))   # open-frame jack body behind the panel, nut outside
+record('Main_jack_6.35mm',jk,'metal','case')
 bottom=box(233.6,DEP-6.4,3,16.2,3.2,3.2)
 for x in range(95,170,8):bottom=bottom.cut(box(3,25,4,x,60,2.7))
 # Core support bolts + four feet; rubber washers isolate PMMA from bolt preload.
@@ -190,6 +197,11 @@ for x,y in m['boards']['core']['holes']:
 for yy in [5,145]:
  rail=box(238,8,6,-9,-yy-4,-8)
  for xx in [5,110,215]:rail=rail.cut(cyl(1.6,7,xx,-yy,-8.5))
+ # 6 mm wide, 2.6 mm deep relief under every through-hole pin over the rail (slide switches S4-S6 at the front
+ # edge), so trimmed pin ends stay clear of the aluminium. Mounting holes are excluded.
+ for xx in sorted({round(pa['x']) for pa in json.loads((H/'reports/pads.json').read_text())['control']
+                   if not pa['npth'] and pa['ref'][0] in 'SRE' and abs(pa['y']-yy)<5}):
+  rail=rail.cut(box(6,8.4,2.6,xx-3,-yy-4.2,-4.5))
  record('Control_internal_rail',rail,'metal','control','control')
  if yy==5:
   localrail=rail.copy();localrail.translate(V(9,yy+4,8));localrail.exportStep(str(O/'control-support-rail-238x8x6.step'))
@@ -198,7 +210,7 @@ for yy in [5,145]:
 clamp=box(40,4,2,-20,-2,2).fuse(box(4,4,2,-20,-2,0)).fuse(box(4,4,2,16,-2,0))
 for xx in [-18,18]:clamp=clamp.cut(cyl(1.1,5,xx,0,-.5))
 clamp.exportStep(str(O/'ribbon-strain-relief.step'));pr=clamp.copy();pr.rotate(V(0,0,0),V(1,0,0),180);pr.translate(V(0,0,4));po=document('Ribbon_clamp_print',pr);Mesh.export([po],str(O/'ribbon-strain-relief-print.stl'));doc.removeObject(po.Name)
-for bd,x,y in [('control',135,133),('core',95,84)]:
+for bd,x,y in [('control',146,133),('core',95,84)]:
  sh=clamp.copy()
  if bd=='control':sh.rotate(V(0,0,0),V(1,0,0),180)
  sh.translate(V(x,-y,0 if bd=='control' else 1.6));record('Ribbon_clamp_'+bd,sh,'black',bd,bd)

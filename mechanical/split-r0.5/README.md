@@ -7,7 +7,7 @@
 | Control panel | 246 × 172 × 1 mm | Black laser-markable aluminium, light engraving |
 | Two sides | 18 mm thick, 172.14 mm deep; 47.20 mm front / 93.32 mm rear height | CNC solid wood; walnut finish shown |
 | Front | 233.60 × 43.70 × 3 mm | Laser-cut dark PMMA |
-| Rear | 233.60 × 89.82 × 3 mm | Laser-cut dark PMMA; provisional connector openings |
+| Rear | 233.60 × 89.82 × 3 mm | Laser-cut dark PMMA; one 24 × 10 mm USB-C slot, Ø9.7 mm hole for a 6.35 mm panel jack |
 | Bottom | 233.60 × 165.74 × 3 mm | Laser-cut dark PMMA, ventilation and board mounting |
 | Control PCB | 220 × 150 × 1.6 mm | 15° slope, modules below |
 | Electronics PCB | 210 × 90 × 1.6 mm | Horizontal, separate from controls |
@@ -28,6 +28,22 @@ Outside width 266 mm, depth 172.14 mm and nominal overall height 104.53 mm inclu
 - `split-realistic.blend`: assembled render scene; panel artwork packed into the file. The rendered views are in `../../hardware/split-r0.5/previews/`.
 
 ## Mounting detail
+
+**Updated 2026-12-20 (placement):** the module placement on both boards was matched to this case:
+- All purchased modules sit on 8.5 mm female header sockets. The control-board modules hang under the controls,
+  below the trimmed pins.
+- The front control rail gets 6 × 2.6 mm reliefs under the pins of slide switches S4, S5 and S6.
+- The ribbon clamp on the control board moved to x = 146, centred on the moved ribbon pads.
+- The rear panel has one 24 × 10 mm slot for the two ESP32 USB-C plugs (the module overhangs the core board edge by
+  3 mm). The main output is a standard 6.35 mm mono panel jack (3/8"-32 bushing) in a Ø9.7 mm hole at x 172, 24 mm
+  above the bottom. There is no headphone opening.
+- `PMMA-rear-CUT-PROVISIONAL.svg` is regenerated. The STEP files, WRL models and renders still show the old
+  layout: rerun `scripts/build_split_cad_r05.py` in FreeCAD and `render_split_r05.py` in Blender to refresh them.
+- Until then, `scripts/build_assembly_view_r05.py` (no FreeCAD needed) combines the old scene with the new placement,
+  checks every module, rail, clamp, rear panel and jack for collisions (result 2026-12-20: none; at least 22 mm between
+  control-board modules and core-board parts) and writes a GLB for a browser viewer. KiCad module models come from
+  `scripts/module_geometry_r05.py --wrl`.
+
 
 The aluminium bears on the sloped wooden side edges, overlapping each side by 8 mm. Six approximately 3-mm wood screws use the proposed 2.4-mm pilots; final pilot/length depends on the actual wood and chosen screw. These are not claimed to be M3 threaded inserts. The 3.2-mm clearance holes are all in a clean outer border. Every centre has a checked 4.5-mm engraving-free radius.
 

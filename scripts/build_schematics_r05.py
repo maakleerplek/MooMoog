@@ -176,7 +176,7 @@ class Sheet:
             self.text(note, x1 + 3, y1 + 11, 1.5)
 
     # ---- symbols
-    def place(self, sym, ref, value, x, y, rot=0, ref_at=None, val_at=None, dnp=False, hide_ref=False, hide_val=False, jus='left'):
+    def place(self, sym, ref, value, x, y, rot=0, ref_at=None, val_at=None, dnp=False, hide_ref=False, hide_val=False, jus='left', on_board=True):
         x, y = snap(x), snap(y)
         self.add_lib(sym)
         pl = Placed(self, sym, x, y, rot)
@@ -190,7 +190,7 @@ class Sheet:
         pa = (-rot) % 360 if rot in (90, 270) else 0
         pins = ' '.join(f'(pin {q(p["number"])} (uuid {q(self.uid("p"))}))' for k, p in pl.pins.items() if not k.startswith('name:'))
         self.body.append(
-            f'(symbol (lib_id {libid}) (at {r3(x)} {r3(y)} {rot}) (unit 1) (exclude_from_sim no) (in_bom {"no" if dnp else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid {q(self.uid("s"))})'
+            f'(symbol (lib_id {libid}) (at {r3(x)} {r3(y)} {rot}) (unit 1) (exclude_from_sim no) (in_bom {"no" if dnp else "yes"}) (on_board {"yes" if on_board else "no"}) (dnp {"yes" if dnp else "no"}) (uuid {q(self.uid("s"))})'
             f'(property "Reference" {q(ref)} (at {r3(ra[0])} {r3(ra[1])} {pa}) (effects {FONT} (justify {jus})){hr})'
             f'(property "Value" {q(value)} (at {r3(va[0])} {r3(va[1])} {pa}) (effects {FONT} (justify {jus})){hv})'
             f'(property "Footprint" "" (at {r3(x)} {r3(y)} 0) (effects {FONT} (hide yes)))'
@@ -266,11 +266,13 @@ def vertical_two_pin(sh, lib, name, ref, x, y, top, bot, value=None, dnp=False):
 
 
 def module(sh, ref, left, right, title, w=35.56, x=0, y=0):
-    """Block symbol for a purchased module; every pin is stubbed to its design net."""
+    """Block symbol for a purchased module; every pin is stubbed to its design net. Not-fitted modules are DNP."""
     pins = design_pins(ref)
     name = re.sub(r'[^A-Za-z0-9_+-]', '_', title)
     sym, h = block_symbol(name, left, right, w, ref=ref[:2])
-    pl = sh.place(sym, ref, COMP[ref]['value'], x, y, 0, ref_at=(x - w / 2, y - h / 2 - 3.5), val_at=(x - w / 2, y - h / 2 - 1.2))
+    fitted = COMP[ref].get('fitted', True)
+    pl = sh.place(sym, ref, COMP[ref]['value'], x, y, 0, ref_at=(x - w / 2, y - h / 2 - 3.5), val_at=(x - w / 2, y - h / 2 - 1.2),
+                  dnp=not fitted, on_board=fitted)
     for nm in [n for n in left + right if n]:
         sh.stub(pl, nm, pins[nm])
     return pl, h
@@ -324,12 +326,14 @@ def control():
     # 2. I/O expanders
     sh.frame(215, 10, 560, 150, '2  I/O expanders (MCP23017 modules)',
              'Contacts on GPA0-6 / GPB0-6, INTA -> PANEL_IRQ, GPA7/GPB7 drive the mux select lines.')
-    left = ['VDD', 'VSS', None, 'SDA', 'SCL', 'RESET', 'INTA', 'INTB', None, 'A0', 'A1', 'A2']
+    left = ['VDD', 'VSS', None, 'SDA', 'SCL', 'RESET', 'INTA', 'INTB']
     right = [f'GPA{i}' for i in range(8)] + [None] + [f'GPB{i}' for i in range(8)]
     for i, ref in enumerate(('IO1', 'IO2', 'IO3')):
         addr = COMP[ref]['value'].split('/')[-1].strip()
         module(sh, ref, left, right, 'MCP23017_module', x=275 + i * 105, y=85)
         sh.text(f'I2C address {addr}', 275 + i * 105 - 17, 122, 1.27)
+        st = COMP[ref]['module_straps']
+        sh.text('0R straps on module: ' + ' '.join(f'{k}={"1" if v == "3V3" else "0"}' for k, v in sorted(st.items())), 275 + i * 105 - 17, 126, 1.27)
 
     # 3. analog multiplexers
     sh.frame(570, 10, 810, 150, '3  Analog multiplexers (CD74HC4067 modules)',
@@ -435,12 +439,11 @@ def core():
     sh.stub(ra3, '1', 'MAIN_RAW')
     p2 = ra3.pin('2')
     sh.stub(ra3, '2', 'MAIN_LINE')
-    jack = sh.place(libsym('Connector_Audio', 'AudioJack3'), 'JMAIN', COMP['JMAIN']['value'], 200, 178, 180, ref_at=(185, 167), val_at=(185, 189.5))
+    jack = sh.place(libsym('Connector_Audio', 'AudioJack2'), 'JMAIN', COMP['JMAIN']['value'], 200, 178, 180, ref_at=(185, 167), val_at=(185, 189.5))
     jp = design_pins('JMAIN')
-    sh.stub(jack, 'S', jp['SLEEVE'])
-    sh.stub(jack, 'R', jp['RING'])
-    sh.stub(jack, 'T', jp['TIP'])
-    sh.text('main output: tip and ring tied (mono)', 160, 196, 1.27)
+    sh.stub(jack, 'S', jp['S'])
+    sh.stub(jack, 'T', jp['T'])
+    sh.text('main output: 6.35 mm mono jack in the rear panel, wired to T/S pads', 150, 196, 1.27)
     ra4 = sh.place(libsym('Device', 'R'), 'RA4', '10k', 75, 228, 90, ref_at=(71, 222.5), val_at=(71, 234))
     sh.stub(ra4, '1', 'PHONES_RAW')
     p2 = ra4.pin('2')
@@ -456,7 +459,7 @@ def core():
     left = ['VCC', 'GND', None, 'L-', 'R-', 'L+', 'R+', None, 'CTRL', 'DET']
     right = ['OUTL', 'OUTR']
     module(sh, 'HP1', left, right, 'TPA6132_headphone_module', w=30.48, x=360, y=228)
-    sh.text('onboard 3.5 mm headphone jack', 330, 258, 1.27)
+    sh.text('NOT FITTED in R0.5: headphone module left out, no footprint, no rear opening', 330, 258, 1.27)
     vertical_two_pin(sh, 'Device', 'R', 'RA7', 470, 240, 'HP_EN', 'GND')
     sh.text('enable default', 463, 222, 1.27)
     return sh
